@@ -12,84 +12,68 @@
 </head>
 <body>
 
-<header class="site-header">
+<header class="home-header">
   <div class="wrap">
-    <div class="stack" style="gap:0.3rem; flex:1 1 520px">
-      <p class="eyebrow">Class Hub · Fall 2026</p>
-      <h1>Writing Your Life Story</h1>
-      <p class="intro">Turn your memories into stories you can keep and share. Work at your own pace — if you miss a week, pick up right where you left off.</p>
-    </div>
-    <p class="school">Mt. SAC<br>School of Continuing Education</p>
+    <p class="eyebrow">Class Hub · Winter 2027</p>
+    <h1>Writing Your Life Story</h1>
+    <p class="intro">Turn your memories into stories you can keep and share.</p>
   </div>
 </header>
 
 <main>
-<section class="path" aria-labelledby="path-h">
+<section class="home-block" aria-labelledby="path-h">
   <div class="wrap">
-    <h2 id="path-h">Your path through the course</h2>
-    <div class="row">
-      <a class="card primary" href="https://wylscourse.com/starthere">
-        <span class="step"><span class="num">1</span>New? Begin here</span>
-        <span class="title">Start Here</span>
-        <span>How the class works, what to expect, and how to get set up.</span>
-        <span class="go">Open Start Here →</span>
+    <h2 class="home-label" id="path-h">Your path through the course</h2>
+    <div class="steps">
+      <a class="step-card lead" href="https://wylscourse.com/starthere">
+        <span class="n">Step 1 · New? Begin here</span>
+        <span class="t">Start Here</span>
+        <span class="d">How the class works.</span>
       </a>
-      <a class="card" href="https://wylscourse.com/tools">
-        <span class="step"><span class="num">2</span>Learn the basics</span>
-        <span class="title">Writer's Tool Box</span>
-        <span>11 short lessons — from building a daily writing habit to adding humor.</span>
-        <span class="go">Open the Tool Box →</span>
+      <a class="step-card tools" href="https://wylscourse.com/tools">
+        <span class="n">Step 2</span>
+        <span class="t">Writer's Tool Box</span>
+        <span class="d">11 lessons on the basics.</span>
       </a>
-      <a class="card" href="https://wylscourse.com/themes">
-        <span class="step"><span class="num">3</span>Write your stories</span>
-        <span class="title">Themes</span>
-        <span>10 core themes, one story each. Everyone starts with Turning Points.</span>
-        <span class="go">Open the Themes →</span>
+      <a class="step-card themes" href="https://wylscourse.com/themes">
+        <span class="n">Step 3</span>
+        <span class="t">Themes</span>
+        <span class="d">10 themes, one story each.</span>
       </a>
     </div>
   </div>
 </section>
 
-<section aria-label="More pages">
-  <div class="wrap row">
-    <a class="card plain" href="session/">
-      <span class="title">Class Schedule</span>
-      <span><strong>Tuesday · Covina</strong><br>10:15 AM – 12:05 PM</span>
-      <span><strong>Thursday · Diamond Bar</strong><br>1:30 – 3:00 PM</span>
-    </a>
-    <a class="card plain" href="class-resources/">
-      <span class="title">Class Resources</span>
-      <span>The workbook, free writing tools, voice typing help and laptop loans.</span>
-    </a>
-    <a class="card plain" href="instructor-bio/">
-      <span class="title">About Your Instructor</span>
-      <span>Meet Marianne Burch, writer and filmmaker, and see her office hours.</span>
-    </a>
-  </div>
-</section>
+<nav class="home-block" aria-label="More class pages">
+  <div class="wrap"><div class="links">
+    <a href="session/"><span class="t">Class Schedule →</span><span class="d">Tue · Covina &nbsp;|&nbsp; Thu · Diamond Bar</span></a>
+    <a href="class-resources/"><span class="t">Class Resources →</span><span class="d">Workbook, free tools, laptop loans</span></a>
+    <a href="instructor-bio/"><span class="t">About Your Instructor →</span><span class="d">Marianne Burch and office hours</span></a>
+  </div></div>
+</nav>
 
-<section class="news" aria-labelledby="news-h">
+<section class="home-block news-band" aria-labelledby="news-h">
   <div class="wrap">
-    <div class="head">
-      <h2 id="news-h">This Week in Class</h2>
+    <div class="news-head">
+      <h2 class="home-label" id="news-h">This Week in Class</h2>
       <p>Updated December 13, 2026</p>
     </div>
-
     <!-- ANNOUNCEMENTS: newest first. Copy one <article> block to add a new post. -->
-    <article class="post">
-      <p class="eyebrow">Homework</p>
-      <h3>Morning Pages</h3>
-      <p>Each morning, write two pages of free writing before you do anything else. Don't edit and don't worry about a topic — just keep the pen moving.</p>
-    </article>
-    <article class="post">
-      <p class="eyebrow">Welcome</p>
-      <h3>New to the class? You're right on time.</h3>
-      <p>Everyone works at their own pace. Open <a href="https://wylscourse.com/starthere">Start Here</a>, then begin with Theme 1: Turning Points.</p>
-    </article>
+    <div class="news-box">
+      <article class="news-post">
+        <p class="eyebrow">Homework</p>
+        <h3>Morning Pages</h3>
+        <p>Each morning, write two pages of free writing before you do anything else. Don't edit and don't worry about a topic — just keep the pen moving.</p>
+      </article>
+      <article class="news-post">
+        <p class="eyebrow">Welcome</p>
+        <h3>New to the class? You're right on time.</h3>
+        <p>Everyone works at their own pace. Open <a href="https://wylscourse.com/starthere">Start Here</a>, then begin with Theme 1: Turning Points.</p>
+      </article>
+    </div>
   </div>
 </section>
-
-<section class="share" aria-labelledby="share-h">
+<section class="share-band" aria-labelledby="share-h">
   <div class="wrap">
     <div class="stack" style="gap:0.3rem; flex:1 1 460px">
       <h2 id="share-h">Know someone with a story to tell?</h2>
@@ -100,11 +84,10 @@
 </section>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer home-footer">
   <div class="wrap">
     <div class="stack" style="gap:0.2rem">
       <p class="display">Questions? Email me anytime.</p>
-      <p>Marianne Burch, Instructor</p>
     </div>
     <div class="stack" style="gap:0.2rem">
       <a href="mailto:mburch1@mtsac.edu">mburch1@mtsac.edu</a>
