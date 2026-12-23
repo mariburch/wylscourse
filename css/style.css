@@ -293,3 +293,123 @@ table.worksheet th { border: 1px solid var(--line); }
 @media (max-width: 640px) { .mini-grid.two { grid-template-columns: 1fr; } }
 
 .btn { padding: 0.55rem 1.4rem; text-align: center; line-height: 1.3; }
+
+/* ================= Polish pass (jury fixes) ================= */
+h1 { text-wrap: balance; }
+main { display: block; }
+
+/* Skip link */
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 10; background: var(--ink); color: #FFF; padding: 0.7rem 1.1rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: 1rem; color: #FFF; }
+
+/* Bigger tap areas for inline links (no layout change) */
+main p a:not(.btn), main li a:not(.btn), main dd a, .site-footer a, .pager a { padding-block: 0.2em; }
+
+/* Body-text links: underlined at rest, thicker + terracotta on hover */
+main p a:not(.btn), main li a:not(.btn), main dd a {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  transition: color .2s, text-decoration-thickness .2s, text-underline-offset .2s;
+}
+main p a:not(.btn):hover, main li a:not(.btn):hover, main dd a:hover {
+  color: var(--terra); text-decoration-thickness: 3px; text-underline-offset: 4px;
+}
+
+/* Draw-in underline for navigation-style links */
+.site-name, .site-footer a, .links .t, .pager a, .news-box a {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 2px;
+  transition: background-size .25s ease, color .2s;
+}
+.site-name:hover, .site-footer a:hover, .links a:hover .t, .pager a:hover, .news-box a:hover { background-size: 100% 2px; }
+.site-footer a { background-size: 100% 1px; }
+.site-footer a:hover { background-size: 100% 2px; color: #F0C9B9; }
+.links a:hover .t { text-decoration: none; color: var(--terra); }
+.pager a:hover { text-decoration: none; color: var(--terra); }
+
+/* Arrows nudge forward */
+.arr { display: inline-block; transition: transform .2s ease; }
+a:hover .arr, .btn:hover .arr { transform: translateX(4px); }
+a:hover .arr.back, .btn:hover .arr.back { transform: translateX(-4px); }
+
+/* Filled buttons swap fill instead of darkening */
+.btn { transition: background-color .2s, color .2s, border-color .2s; }
+.btn:hover { filter: none; background: var(--green); color: #FFF; }
+.btn.secondary:hover { background: var(--terra); }
+.btn.outline:hover { background: var(--green); color: #FFF; }
+
+/* Page transitions (skipped for reduced motion) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .22s ease both; }
+::view-transition-new(root) { animation: vt-in .3s ease both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+/* Contrast fix on the Start Here card label */
+.step-card.lead .n, .step-card.lead .d { color: #FFF; }
+
+/* Bio photo keeps its shape while loading */
+.bio img { height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+
+/* Compact header button on phones */
+.top-bar .short { display: none; }
+@media (max-width: 600px) {
+  .top-bar .wrap { flex-wrap: nowrap; }
+  .top-bar .site-name { font-size: 1.15rem; }
+  .top-bar .btn { min-height: 44px; padding: 0 0.9rem; }
+  .top-bar .long { display: none; }
+  .top-bar .short { display: inline; }
+}
+
+/* Section colours carry the homepage step colours */
+:root { --olive: #5B6B4A; }
+.sec-start { --accent: var(--terra); }
+.sec-tools { --accent: var(--green); }
+.sec-themes { --accent: var(--olive); }
+.sec-start .page-title h1, .sec-start .lsec h2,
+.sec-tools .page-title h1, .sec-tools .lsec h2,
+.sec-themes .page-title h1, .sec-themes .lsec h2 { color: var(--accent); }
+.sec-start .eyebrow, .sec-tools .eyebrow, .sec-themes .eyebrow { color: var(--accent); }
+.sec-themes .list-row .num, .sec-tools .list-row .num { color: var(--accent); }
+.sec-themes .list-row .t { color: var(--ink); }
+.sec-themes .qlist li::before { background: var(--olive); }
+.sec-start .callout, .sec-tools .callout, .sec-themes .callout { border-top: 4px solid var(--accent); }
+.page-title .crumb { display: inline-block; margin-bottom: 0.4rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #FFF; background: var(--accent, var(--green)); padding: 0.2rem 0.6rem; border-radius: 4px; }
+
+/* Lesson layout with an "On this page" sidebar */
+.lesson-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+.toc { display: none; }
+@media (min-width: 1100px) {
+  .lesson-grid { grid-template-columns: minmax(0, 860px) 220px; justify-content: space-between; }
+  .toc { display: block; position: sticky; top: 2rem; align-self: start; border-left: 2px solid var(--line); padding-left: 1.1rem; }
+}
+.toc p { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc li + li { margin-top: 0.45rem; }
+.toc a { font-size: 0.92rem; text-decoration: none; color: var(--ink); line-height: 1.35; display: inline-block; }
+.toc a:hover { color: var(--accent, var(--terra)); text-decoration: underline; }
+.lsec h2 { scroll-margin-top: 1.5rem; }
+.lesson h2.sm { font-family: var(--body); text-transform: none; font-size: 1.3rem; color: var(--ink); margin: 1.2rem 0 0.4rem; letter-spacing: 0; line-height: 1.3; }
+.list { max-width: none; }
+
+/* Schedule disclosure gets a visible + / − */
+summary { list-style: none; gap: 0.6rem; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--green); color: #FFF; font-weight: 700; flex: none; }
+details[open] summary::before { content: "−"; }
+
+/* Resources downloads band */
+.downloads { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.8rem; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.1rem; align-items: start; }
+
+/* Page not found */
+.nf { padding: 4rem 0 3rem; }
+.nf h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); color: var(--ink); }
+.nf p { margin-top: 0.8rem; font-size: 1.15rem; max-width: 30em; color: var(--muted); }
+.nf .row-btns { margin-top: 1.6rem; }
+.btn { gap: 0.4rem; }
+.links .t, .site-footer a { align-self: flex-start; }
